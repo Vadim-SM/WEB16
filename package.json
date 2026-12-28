@@ -1,0 +1,23 @@
+{
+  "name": "exercise-catalog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "checks": "tsc -p tsconfig.checks.json && node .test-build/tests/previous.js && node .test-build/tests/checks.js && node .test-build/tests/lab15.js",
+    "api": "json-server api/db.json --port 3000",
+    "site": "sirv . --host 127.0.0.1 --port 5500 --dev --quiet",
+    "api:reset": "node -e \"require('node:fs').copyFileSync('api/db.seed.json','api/db.json')\"",
+    "preapi": "node -e \"const fs=require('node:fs'); if(!fs.existsSync('api/db.json')) fs.copyFileSync('api/db.seed.json','api/db.json')\""
+  },
+  "devDependencies": {
+    "json-server": "1.0.0-beta.15",
+    "sirv-cli": "3.0.1",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

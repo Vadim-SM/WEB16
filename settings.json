@@ -1,0 +1,6 @@
+{
+  "liveServer.settings.ignoreFiles": [
+    ".vscode/**", "**/*.scss", "**/*.sass", "api/**", "**/api/**",
+    "**/node_modules/**", "**/.test-build/**", "**/*.map"
+  ]
+}

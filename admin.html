@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Додавання нової вправи до каталогу.">
+  <title>Адміністрування – Каталог вправ</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header id="top" class="site-header">
+    <div class="brand">
+      <img class="site-header__avatar" src="images/avatar.jpg" width="48" height="48" alt="">
+      <div>
+        <strong>Каталог вправ для тренувань</strong>
+        <p>Мусієнко Вадим, ІН-42/1</p>
+      </div>
+    </div>
+    <button type="button" class="button site-header__menu-button" popovertarget="site-nav">Меню</button>
+    <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+        <li><a href="#top" aria-current="page">Додати</a></li>
+      </ul>
+    </nav>
+    <form class="site-header__search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="site-search">Пошук вправи</label>
+      <input class="form__field" type="search" id="site-search" name="q" placeholder="Пошук вправи">
+      <button class="button" type="submit">Знайти</button>
+    </form>
+  </header>
+  <main class="admin-page">
+    <h1>Додати вправу</h1>
+    <noscript><p>Для додавання потрібен JavaScript.</p></noscript>
+    <div id="form-content" hidden>
+      <section class="error-summary" id="error-summary" tabindex="-1" hidden>
+        <h2 data-summary-title>Перевірте заповнення форми</h2>
+        <ul data-summary-list></ul>
+      </section>
+      <form class="form" id="add-form" method="get">
+        <fieldset class="form__group">
+          <legend class="form__legend">Основні дані</legend>
+          <div class="form-control">
+            <p><label for="add-title">Назва</label>
+              <input class="form__field" type="text" id="add-title" name="title" required minlength="2" maxlength="100" aria-describedby="add-title-error"></p>
+            <p class="form__error" id="add-title-error" data-error-for="title"></p>
+          </div>
+          <div class="form-control">
+            <p><label for="add-code">Код вправи</label>
+              <input class="form__field" type="text" id="add-code" name="code" required pattern="[A-Z]{2}-[0-9]{3}" data-pattern-message="Код має вигляд двох великих латинських літер, дефісу й трьох цифр, наприклад EX-001" aria-describedby="add-code-hint add-code-error"></p>
+            <p class="form__hint" id="add-code-hint">Дві великі латинські літери, дефіс і три цифри, наприклад EX-001.</p>
+            <p class="form__error" id="add-code-error" data-error-for="code"></p>
+          </div>
+          <div class="form-control">
+            <p><label for="add-category">Група м’язів</label>
+              <select class="form__field" id="add-category" name="category" required data-required-message="Оберіть групу м’язів" aria-describedby="add-category-error">
+              <option value="">Оберіть групу</option>
+              <option value="legs">Ноги</option>
+              <option value="chest">Груди</option>
+              <option value="core">Прес</option>
+              <option value="back">Спина</option>
+              <option value="shoulders">Плечі</option>
+              <option value="full">Все тіло</option>
+              <option value="cardio">Кардіо</option>
+              </select></p>
+            <p class="form__error" id="add-category-error" data-error-for="category"></p>
+          </div>
+          <div class="form-control">
+            <p><label for="add-image">Зображення</label>
+              <input class="form__field" type="url" id="add-image" name="image" aria-describedby="add-image-hint add-image-error"></p>
+            <p class="form__hint" id="add-image-hint">Необов’язкова повна адреса зображення.</p>
+            <p class="form__error" id="add-image-error" data-error-for="image"></p>
+          </div>
+        </fieldset>
+        <fieldset class="form__group form__group--parameters">
+          <legend class="form__legend">Параметри</legend>
+          <fieldset class="form__group form__group--row">
+            <legend class="form__legend">Рівень складності</legend>
+          <label class="form__choice"><input type="radio" name="level" value="beginner" id="add-level-beginner" required data-required-message="Оберіть рівень складності" aria-describedby="add-level-error"> Початковий</label>
+          <label class="form__choice"><input type="radio" name="level" value="medium" id="add-level-medium" aria-describedby="add-level-error"> Середній</label>
+          <label class="form__choice"><input type="radio" name="level" value="high" id="add-level-high" aria-describedby="add-level-error"> Високий</label>
+            <p class="form__error" id="add-level-error" data-error-for="level"></p>
+          </fieldset>
+          <div class="form-control">
+            <p><label for="add-duration">Тривалість, секунд</label>
+              <input class="form__field" type="number" id="add-duration" name="duration" required min="5" max="600" step="1" aria-describedby="add-duration-error"></p>
+            <p class="form__error" id="add-duration-error" data-error-for="duration"></p>
+          </div>
+          <div class="form-control">
+            <p><label for="add-reps">Кількість повторень</label>
+              <input class="form__field" type="number" id="add-reps" name="reps" required min="1" max="100" step="1" aria-describedby="add-reps-hint add-reps-error"></p>
+            <p class="form__hint" id="add-reps-hint">Ціле число від 1 до 100.</p>
+            <p class="form__error" id="add-reps-error" data-error-for="reps"></p>
+          </div>
+          <div class="form-control">
+            <p><label for="add-addedAt">Дата додавання</label>
+              <input class="form__field" type="date" id="add-addedAt" name="addedAt" required min="2024-01-01" max="2027-12-31" aria-describedby="add-addedAt-hint add-addedAt-error"></p>
+            <p class="form__hint" id="add-addedAt-hint">З 01.01.2024 до сьогодні, не пізніше 31.12.2027.</p>
+            <p class="form__error" id="add-addedAt-error" data-error-for="addedAt"></p>
+          </div>
+        </fieldset>
+        <fieldset class="form__group">
+          <legend class="form__legend">Опис і стан</legend>
+          <div class="form-control">
+            <p><label for="add-description">Опис техніки</label>
+              <textarea class="form__field" id="add-description" name="description" maxlength="500" aria-describedby="add-description-hint add-description-error"></textarea></p>
+            <p class="form__hint" id="add-description-hint">Для високого рівня складності потрібен опис понад 50 символів.</p>
+            <p class="form__error" id="add-description-error" data-error-for="description"></p>
+          </div>
+          <p><label class="form__choice"><input type="checkbox" name="done" value="true"> Виконано</label></p>
+        </fieldset>
+        <p class="form__actions">
+          <button class="button" type="submit">Зберегти</button>
+          <button class="button button--secondary" type="reset">Очистити</button>
+        </p>
+      </form>
+    </div>
+    <p class="form__status" id="form-status" role="status"></p>
+    <button class="button" id="form-retry" type="button" hidden>Спробувати ще раз</button>
+    <p><a href="index.html">Повернутися до каталогу</a></p>
+    <details id="admin-items" hidden>
+      <summary>Редагувати наявні вправи</summary>
+      <ul id="edit-list"></ul>
+    </details>
+  </main>
+  <footer id="contacts" class="site-footer">
+    <p>© <time datetime="2026">2026</time> Мусієнко Вадим</p>
+    <p><a href="admin.html">Адміністрування</a></p>
+    <p><a href="#top">Нагору</a></p>
+  </footer>
+  <script type="module" src="js/create-page.js"></script>
+</body>
+</html>
